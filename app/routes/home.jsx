@@ -1,5 +1,5 @@
 import { useLoaderData } from "react-router";
-import { getPosts } from "../data";
+import { getPosts } from "../db.server";
 import PostCard from "../components/PostCard";
 
 export function meta() {
