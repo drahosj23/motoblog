@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+:root {
+  --orange: #ea580c;
+  --orange-light: #f97316;
+  --dark: #1c1512;
+}
+
+html {
+  background: #f4f2ef;
+  color: var(--dark);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Pevná slabá oranžová mřížka */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(234, 88, 12, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 88, 12, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at top, black 20%, transparent 75%);
+}
+
+/* Broskvová záře vpravo nahoře */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(circle at 85% 0%, rgba(249, 115, 22, 0.18), transparent 50%);
+}

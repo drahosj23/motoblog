@@ -1,8 +1,9 @@
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData } from "react-router";
 import { getPosts } from "../data";
+import PostCard from "../components/PostCard";
 
 export function meta() {
-  return [{ title: "MotoBlog" }];
+ return [{ title: "blog weblog klada" }];
 }
 
 export function loader() {
@@ -13,17 +14,13 @@ export default function Home() {
   const posts = useLoaderData();
 
   return (
-    <main className="p-6">
-      <h1 className="text-3xl font-bold mb-4">MotoBlog</h1>
-      <ul>
+    <main className="max-w-5xl mx-auto p-4">
+      <h1 className="text-3xl font-bold my-6">Nejnovější články</h1>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
-          <li key={post.id} className="mb-2">
-            <Link to={`/clanek/${post.id}`} className="text-blue-600 underline">
-              {post.title}
-            </Link>
-          </li>
+          <PostCard key={post.id} id={post.id} title={post.title} bike={post.bike} />
         ))}
-      </ul>
+      </div>
     </main>
   );
 }

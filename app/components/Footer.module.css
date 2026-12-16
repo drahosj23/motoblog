@@ -1,0 +1,7 @@
+.footer {
+  margin-top: 4rem;
+  background: var(--dark);
+  border-top: 3px solid var(--orange);
+  color: #a8a29e;
+  font-size: 0.85rem;
+}

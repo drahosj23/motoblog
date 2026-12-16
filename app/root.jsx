@@ -1,4 +1,13 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  isRouteErrorResponse,
+} from "react-router";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 import "./app.css";
 
 export function Layout({ children }) {
@@ -10,8 +19,10 @@ export function Layout({ children }) {
         <Meta />
         <Links />
       </head>
-      <body>
-        {children}
+      <body className="min-h-screen flex flex-col">
+        <Header />
+        <div className="flex-1">{children}</div>
+        <Footer />
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -21,4 +32,17 @@ export function Layout({ children }) {
 
 export default function App() {
   return <Outlet />;
+}
+
+export function ErrorBoundary({ error }) {
+  const text = isRouteErrorResponse(error) && error.status === 404
+    ? "Stránka nebo článek neexistuje."
+    : "Něco se pokazilo.";
+
+  return (
+    <main className="max-w-6xl mx-auto px-4 py-12">
+      <h1 className="text-4xl font-black uppercase mb-4">Chyba</h1>
+      <p>{text}</p>
+    </main>
+  );
 }
